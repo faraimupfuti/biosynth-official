@@ -1,0 +1,13 @@
+# Render blueprint for BioSynth (static site)
+# Deploy: connect this repo in the Render dashboard, or run `render blueprint launch`
+services:
+  - type: web
+    name: biosynth-site
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
